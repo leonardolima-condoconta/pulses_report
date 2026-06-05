@@ -33,9 +33,10 @@ function criarApresentacao(nomeMes, periodos, todasAreas, linhasPorPeriodo, linh
     total: linhas.length,
     d:     linhas.length > 0 ? calcularPulse(linhas, idx) : null
   }));
-  const mediaAnualGeral = linhasAno.length > 0 ? calcularPulse(linhasAno, idx) : null;
+  const mediaAnualGeral  = linhasAno.length > 0 ? calcularPulse(linhasAno, idx) : null;
+  const insightsGeral    = buscarInsightsOpenRouter(null, linhasAno, idx);
   try {
-    adicionarSlideArea(prs, "CondoConta", mesesGeral, periodos, mediaAnualGeral, null);
+    adicionarSlideArea(prs, "CondoConta", mesesGeral, periodos, mediaAnualGeral, insightsGeral);
     Logger.log("Slide geral criado. Meses com dados: " + mesesGeral.filter(m => m.d !== null).length);
   } catch (e) {
     Logger.log("ERRO slide geral: " + e.message + "\n" + e.stack);
@@ -99,7 +100,7 @@ function buscarInsightsOpenRouter(area, linhasAno, idx) {
     const comentarios = linhasAno
       .filter(l => Number(l[idx.IDX_MES]) === mesRef)
       .filter(l => Number(l[idx.IDX_ANO]) === anoRef)
-      .filter(l => normalizarArea(String(l[idx.IDX_AREA] || "").trim()) === area)
+      .filter(l => area === null || normalizarArea(String(l[idx.IDX_AREA] || "").trim()) === area)
       .map(l => String(l[idx.IDX_COMENTARIO] || "").trim())
       .filter(c => c.length > 3);
 
